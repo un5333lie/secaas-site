@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react'
+import { useState, useRef } from 'react'
 import { motion } from 'framer-motion'
 import SEO from '../components/SEO'
 import { Mail, MessageSquare, ArrowRight, Check } from 'lucide-react'
