@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import SEO from '../components/SEO'
 import {
@@ -182,7 +182,16 @@ function FAQItem({ q, a }) {
 }
 
 export default function PricingPage() {
-  const [tab, setTab] = useState('services')
+  const [searchParams, setSearchParams] = useSearchParams()
+  const tab = searchParams.get('tab') === 'platform' ? 'platform' : 'services'
+
+  function selectTab(key) {
+    if (key === tab) return
+    const next = new URLSearchParams(searchParams)
+    if (key === 'platform') next.set('tab', key)
+    else next.delete('tab')
+    setSearchParams(next, { state: { preserveScroll: true } })
+  }
 
   return (
     <>
@@ -206,7 +215,8 @@ export default function PricingPage() {
           ].map(({ key, label }) => (
             <button
               key={key}
-              onClick={() => setTab(key)}
+              aria-pressed={tab === key}
+              onClick={() => selectTab(key)}
               className={`rounded-lg px-5 py-2.5 text-sm font-semibold transition-all ${
                 tab === key
                   ? 'bg-accent-green text-bg-deep'
