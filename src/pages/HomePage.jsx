@@ -79,7 +79,7 @@ const tiers = [
     highlight: 'Full security stack in your cloud',
     description: '42 open-source tools deployed in your own VPC. Inline IPS, threat intelligence, SIEM correlation, and automated incident response.',
     badge: 'Most popular',
-    href: '/pricing',
+    href: '/pricing?tab=platform',
     featured: true,
   },
   {

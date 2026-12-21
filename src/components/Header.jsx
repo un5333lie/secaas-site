@@ -27,7 +27,7 @@ export default function Header() {
     }`}>
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between lg:h-20">
-          <Link to="/" className="font-serif text-xl text-text-heading hover:text-accent-green-light transition-colors">
+          <Link to="/" onClick={() => setMobileOpen(false)} className="font-serif text-xl text-text-heading hover:text-accent-green-light transition-colors">
             SeelieSec <span className="text-accent-green">SecaaS</span>
           </Link>
 
@@ -50,7 +50,7 @@ export default function Header() {
           </nav>
 
           {/* Mobile menu button */}
-          <button className="lg:hidden text-text-heading" onClick={() => setMobileOpen(!mobileOpen)}>
+          <button type="button" aria-label="Toggle menu" aria-expanded={mobileOpen} className="lg:hidden text-text-heading" onClick={() => setMobileOpen(!mobileOpen)}>
             {mobileOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
