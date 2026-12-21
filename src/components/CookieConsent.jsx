@@ -1,10 +1,15 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
+import { useMatch } from 'react-router-dom'
 import * as CookieConsent from 'vanilla-cookieconsent'
 import 'vanilla-cookieconsent/dist/cookieconsent.css'
 
 export default function CookieConsentBanner() {
+  const onPrivacyPage = Boolean(useMatch('/privacy'))
+  const ready = useRef(null)
+
   useEffect(() => {
-    CookieConsent.run({
+    ready.current ??= CookieConsent.run({
+      autoShow: false,
       revision: 1,
       guiOptions: {
         consentModal: { layout: 'box', position: 'bottom right' },
@@ -58,7 +63,7 @@ export default function CookieConsentBanner() {
                 {
                   title: 'More information',
                   description:
-                    'Contact us at <a href="mailto:privacy@seelie-sec.internal">privacy@seelie-sec.internal</a> with any questions.',
+                    'Read our <a href="/privacy">Privacy Policy</a> or email <a href="mailto:Hello@seeliesecurity.ai">Hello@seeliesecurity.ai</a> with questions.',
                 },
               ],
             },
@@ -67,6 +72,17 @@ export default function CookieConsentBanner() {
       },
     })
   }, [])
+
+  // Let visitors read the notice before making a choice, including on small screens.
+  useEffect(() => {
+    let active = true
+    ready.current.then(() => {
+      if (!active) return
+      if (onPrivacyPage) CookieConsent.hide()
+      else if (!CookieConsent.validConsent()) CookieConsent.show(true)
+    })
+    return () => { active = false }
+  }, [onPrivacyPage])
 
   return null
 }

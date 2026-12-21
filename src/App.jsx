@@ -6,6 +6,7 @@ import PricingPage from './pages/PricingPage'
 import FeaturesPage from './pages/FeaturesPage'
 import AdvisorPage from './pages/AdvisorPage'
 import ContactPage from './pages/ContactPage'
+import PrivacyPage from './pages/PrivacyPage'
 
 function App() {
   return (
@@ -17,6 +18,7 @@ function App() {
         <Route path="features" element={<FeaturesPage />} />
         <Route path="advisor" element={<AdvisorPage />} />
         <Route path="contact" element={<ContactPage />} />
+        <Route path="privacy" element={<PrivacyPage />} />
       </Route>
     </Routes>
   )
