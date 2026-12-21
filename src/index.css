@@ -74,6 +74,10 @@ body {
   font-size: 0.95em;
   line-height: 1.4;
 }
+#cc-main a[href="/privacy"] {
+  white-space: nowrap;
+  text-decoration: underline;
+}
 #cc-main .cm__btns {
   gap: 0.3em !important;
 }

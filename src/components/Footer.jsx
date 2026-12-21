@@ -26,6 +26,7 @@ export default function Footer() {
               <span className="text-sm text-text-muted">Documentation (coming soon)</span>
               <span className="text-sm text-text-muted">Status Page (coming soon)</span>
               <a href="https://seeliesecurity.ai" className="text-sm text-text-secondary hover:text-text-heading">AI Security Site</a>
+              <a href="/privacy" className="text-sm text-text-secondary hover:text-text-heading">Privacy Policy</a>
             </div>
           </div>
           <div>
